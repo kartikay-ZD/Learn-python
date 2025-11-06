@@ -1,0 +1,21 @@
+import os
+
+def list_directory_contents(path='/'):
+    try:
+        entries = os.listdir(path)  # lists all files & subdirectories in the path :contentReference[oaicite:0]{index=0}
+        print(f"Contents of directory '{path}':")
+        for entry in entries:
+            print(entry)
+    except FileNotFoundError:
+        print(f"Error: Directory '{path}' not found.")
+    except PermissionError:
+        print(f"Error: Permission denied to access '{path}'.")
+    except OSError as e:
+        print(f"An OS error occurred: {e}")
+
+if __name__ == '__main__':
+    path = input("Enter the directory path (leave empty for current directory): ").strip()
+    if path == '':
+        path = '.'
+    list_directory_contents(path)
+c
